@@ -3,27 +3,119 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f2f0eb">
+  <meta name="theme-color" content="#27b489">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <title>学籍信息</title>
+  <title>高等教育信息</title>
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
-    body { background: #f2f0eb; }
-    main { min-height: 100svh; display: flex; justify-content: center; }
-    figure { width: 100%; max-width: 720px; margin: 0; align-self: flex-start; }
-    img { display: block; width: 100%; height: auto; }
+    html, body { margin: 0; min-height: 100%; background: #fff; }
+    body { color: #272727; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    main { width: min(100%, 720px); margin: 0 auto; padding-bottom: 20px; }
+    .topbar { height: 62px; display: flex; align-items: center; justify-content: center; position: relative; color: #fff; background: #27b489; }
+    .topbar h1 { margin: 0; font-size: 22px; line-height: 1; font-weight: 650; letter-spacing: .035em; }
+    .topbar-back { position: absolute; left: 19px; top: 50%; width: 24px; height: 28px; transform: translateY(-50%); color: #fff; }
+    .recommend { position: relative; height: clamp(74px, 18vw, 132px); margin: 14px 16px 0; overflow: hidden; border-radius: 13px; color: #fff; background: linear-gradient(112deg, #39aec2 0%, #38b8c7 58%, #32adbc 100%); }
+    .recommend::before, .recommend::after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.1); border-radius: 50%; pointer-events: none; }
+    .recommend::before { width: 150px; height: 150px; left: 31%; top: -92px; }
+    .recommend::after { width: 210px; height: 210px; right: -48px; top: -120px; }
+    .recommend-copy { position: relative; z-index: 1; padding: 14px 13px; width: 66%; }
+    .recommend-title { display: flex; align-items: center; gap: 10px; margin: 0 0 7px; font-size: clamp(18px, 5.4vw, 31px); line-height: 1.05; font-weight: 750; letter-spacing: .025em; }
+    .tag { padding: 4px 8px 5px; border-radius: 18px; color: #fff; background: rgba(8, 120, 142, .55); font-size: clamp(11px, 3vw, 16px); line-height: 1; font-weight: 650; }
+    .recommend-copy p { margin: 0; font-size: clamp(12px, 3.5vw, 18px); line-height: 1.35; font-weight: 650; }
+    .recommend-art { position: absolute; right: 1%; bottom: 0; width: 36%; height: 96%; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 22px 17px 10px; }
+    .section-head h2 { margin: 0; flex: 0 0 auto; font-size: clamp(19px, 5.7vw, 29px); line-height: 1.2; font-weight: 650; }
+    .bind { color: #929292; font-size: clamp(10px, 3.1vw, 15px); line-height: 1.35; white-space: nowrap; }
+    .bind b { color: #31a986; font-weight: 500; }
+    .student-card { display: block; min-height: 112px; margin: 0 17px; padding: 22px 18px 18px; border-radius: 13px; color: #fff; text-decoration: none; background: linear-gradient(110deg, #19ad82 0%, #36c493 100%); box-shadow: 0 9px 20px rgba(34, 174, 129, .22); transition: transform .15s ease, box-shadow .15s ease; }
+    .student-card:active { transform: scale(.99); box-shadow: 0 4px 12px rgba(34, 174, 129, .2); }
+    .student-main { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .university { font-size: clamp(23px, 7vw, 35px); line-height: 1.1; font-weight: 500; letter-spacing: .015em; }
+    .degree { flex: 0 0 auto; padding: 6px 12px; border-radius: 24px; color: #fff; background: rgba(0, 128, 94, .58); font-size: clamp(14px, 4vw, 20px); line-height: 1; }
+    .major { margin: 12px 0 0; font-size: clamp(15px, 4.2vw, 21px); line-height: 1.3; font-weight: 400; }
+    .info-panel { margin: 0 17px; overflow: hidden; border: 1px solid #f3f3f3; border-radius: 10px; background: #fff; box-shadow: 0 5px 16px rgba(0,0,0,.045); }
+    .panel-main { min-height: 92px; display: flex; align-items: center; justify-content: center; padding: 20px 17px; text-align: center; font-size: clamp(17px, 5vw, 25px); line-height: 1.55; }
+    .panel-action { min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px; border-top: 1px solid #f1f1f1; color: #39a98c; font-size: clamp(16px, 4.7vw, 23px); }
+    .question { display: inline-flex; width: 19px; height: 19px; align-items: center; justify-content: center; margin-left: 5px; border: 1.5px solid #999; border-radius: 50%; color: #999; font-size: 13px; line-height: 1; vertical-align: 2px; }
+    .research-panel .panel-main { min-height: 72px; font-weight: 500; }
+    .research-note { margin: 0; padding: 0 18px 20px; color: #8e8e8e; text-align: center; font-size: clamp(13px, 3.7vw, 17px); line-height: 1.55; }
+    .chevron { width: 10px; height: 10px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-2px); }
     @media (min-width: 721px) {
-      figure { margin: 24px 0; }
-      img { box-shadow: 0 12px 44px rgba(37, 34, 28, .14); }
+      .recommend { margin-right: 24px; margin-left: 24px; }
+      .section-head, .student-card, .info-panel { margin-right: 24px; margin-left: 24px; }
     }
   </style>
 </head>
 <body>
-  <main aria-label="学籍信息 PDF 页面">
-    <figure>
-      <img src="assets/page-1.png" alt="学籍信息 PDF 原页" width="1451" height="3144" fetchpriority="high">
-    </figure>
+  <main>
+    <header class="topbar">
+      <svg class="topbar-back" viewBox="0 0 24 28" aria-hidden="true"><path d="M16.5 3.5 6.5 14l10 10.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1>高等教育信息</h1>
+    </header>
+
+    <section class="recommend" aria-label="专业推荐">
+      <div class="recommend-copy">
+        <h2 class="recommend-title">专业推荐 <span class="tag">推荐</span></h2>
+        <p>本校优势专业或特色专业</p>
+      </div>
+      <svg class="recommend-art" viewBox="0 0 210 112" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <path d="M8 105c22-25 48-30 73-9 27-35 64-35 98-4l23 13z" fill="rgba(13,131,155,.18)"/>
+        <rect x="78" y="8" width="103" height="82" rx="8" fill="#64d2c2"/>
+        <rect x="85" y="15" width="89" height="65" rx="5" fill="#8ae0d2"/>
+        <path d="M119 91h22l9 11h-40z" fill="#318d9b"/>
+        <path d="M101 50 129 33l30 17-30 18z" fill="#fff"/>
+        <path d="M112 56v14c9 8 26 8 35 0V56l-18 10z" fill="#f8ffff"/>
+        <path d="M158 50v19" stroke="#fff" stroke-width="2"/>
+        <path d="M152 69h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M169 58v11m7-18v18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        <path d="M41 48c-4-2-9 1-9 6v24c0 5 4 8 9 7l14-3V52z" fill="#fff"/>
+        <path d="M56 50 67 30c3-6 10-3 9 2l-3 16h12c5 0 8 5 6 9l-7 22c-1 4-4 6-8 6H57z" fill="#fff"/>
+        <path d="M39 91h40" stroke="rgba(255,255,255,.25)" stroke-width="3"/>
+      </svg>
+    </section>
+
+    <section aria-labelledby="student-heading">
+      <div class="section-head">
+        <h2 id="student-heading">学籍信息 (1)</h2>
+        <span class="bind">还有学籍没有显示出来？ <b>尝试绑定</b></span>
+      </div>
+      <a class="student-card" href="detail.html" aria-label="打开安徽大学学籍信息">
+        <div class="student-main"><span class="university">安徽大学</span><span class="degree">本科</span></div>
+        <p class="major">光电信息工程　|　全日制</p>
+      </a>
+    </section>
+
+    <section aria-labelledby="education-heading">
+      <div class="section-head">
+        <h2 id="education-heading">学历信息</h2>
+        <span class="bind">还有学历没有显示出来？ <b>尝试绑定</b></span>
+      </div>
+      <div class="info-panel">
+        <div class="panel-main">没有找到您的学历信息<span class="question">?</span></div>
+        <div class="panel-action">查看解决办法 <span class="chevron" aria-hidden="true"></span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="degree-heading">
+      <div class="section-head">
+        <h2 id="degree-heading">学位信息</h2>
+        <span class="bind">还有学位没有显示出来？ <b>尝试绑定</b></span>
+      </div>
+      <div class="info-panel">
+        <div class="panel-main">您还未绑定学位信息，可以使用“尝试绑定学位”功能绑定您的学位<span class="question">?</span></div>
+        <div class="panel-action">提示信息 <span class="chevron" aria-hidden="true"></span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="research-heading">
+      <div class="section-head">
+        <h2 id="research-heading">考研信息</h2>
+      </div>
+      <div class="info-panel research-panel">
+        <div class="panel-main">您没有考研信息！</div>
+        <p class="research-note">您目前没有考研信息，系统提供2006年以来入学的硕士<br>研究生报名和成绩数据。</p>
+      </div>
+    </section>
   </main>
 </body>
 </html>
